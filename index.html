@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MdMint</title>
+    <meta name="description" content="MdMint is a local Markdown workbench for editing, previewing, polishing, and exporting Markdown, HTML, TXT, and print-ready PDF output.">
+    <meta name="theme-color" content="#0d7a67">
+    <meta property="og:title" content="MdMint">
+    <meta property="og:description" content="Markdown in. HTML, TXT, and PDF out.">
+    <meta property="og:image" content="./assets/brand/mdmint-social-card.png">
+    <link rel="icon" href="./assets/brand/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><img src="./assets/brand/favicon-32.png" alt=""></div>
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <h1><span>Md</span><span class="brand-mint">Mint</span></h1>
+            </div>
+            <input id="docName" class="doc-name" type="text" value="notes.md" spellcheck="false" aria-label="Document filename">
+          </div>
+        </div>
+
+        <div class="topbar-tools">
+          <nav class="toolbar" aria-label="Document tools">
+            <button type="button" class="tool primary" id="newDoc" title="Create a blank document">New</button>
+            <button type="button" class="tool" id="saveCurrent" title="Save using the filename shown">Save</button>
+
+            <details class="menu">
+              <summary class="tool primary menu-button">Magic</summary>
+              <div class="menu-list" role="menu">
+                <button type="button" class="menu-item" id="autoDesign">Auto Design</button>
+                <button type="button" class="menu-item" id="smartPolish">Smart Polish</button>
+                <button type="button" class="menu-item" id="reportPack">Build Report Pack</button>
+                <button type="button" class="menu-item" id="addToc">Add Table of Contents</button>
+                <button type="button" class="menu-item" id="showcaseMode">Showcase Mode</button>
+                <button type="button" class="menu-item" id="makeSlides">Make Slides</button>
+                <button type="button" class="menu-item" id="documentHealth">Document Health</button>
+                <button type="button" class="menu-item" id="themeGalleryOpen">Theme Gallery</button>
+                <button type="button" class="menu-item" id="smartTables">Smart Tables</button>
+                <button type="button" class="menu-item" id="exportInteractive">Interactive HTML</button>
+                <button type="button" class="menu-item" id="openCommandPalette">Command Palette</button>
+                <button type="button" class="menu-item" id="localAiPolish">Local AI Polish</button>
+              </div>
+            </details>
+
+            <details class="menu">
+              <summary class="tool menu-button">File</summary>
+              <div class="menu-list" role="menu">
+                <button type="button" class="menu-item" id="openFile">Import...</button>
+                <button type="button" class="menu-item" id="saveMarkdown">Save as Markdown</button>
+                <button type="button" class="menu-item" id="saveHtml">Save as HTML</button>
+                <button type="button" class="menu-item" id="saveText">Save as Text</button>
+                <button type="button" class="menu-item" id="printDoc">Print / PDF</button>
+                <button type="button" class="menu-item" id="printExecutive">Executive PDF</button>
+              </div>
+            </details>
+
+            <details class="menu">
+              <summary class="tool menu-button">Insert</summary>
+              <div class="menu-list" role="menu">
+                <button type="button" class="menu-item" data-snippet="cover">Cover Page</button>
+                <button type="button" class="menu-item" data-snippet="meeting">Meeting Notes</button>
+                <button type="button" class="menu-item" data-snippet="decision">Decision Log</button>
+                <button type="button" class="menu-item" data-snippet="timeline">Timeline</button>
+                <button type="button" class="menu-item" data-snippet="api">API Table</button>
+                <button type="button" class="menu-item" data-snippet="code">Code Block</button>
+              </div>
+            </details>
+
+            <details class="menu">
+              <summary class="tool menu-button">Edit</summary>
+              <div class="menu-list" role="menu">
+                <button type="button" class="menu-item" id="copyMarkdown">Copy Markdown</button>
+                <button type="button" class="menu-item" id="copyHtml">Copy HTML</button>
+                <button type="button" class="menu-item" id="formatTables">Align Tables</button>
+                <button type="button" class="menu-item" id="beautifyDoc">Polish Spacing</button>
+                <button type="button" class="menu-item" id="formatHtml">Format HTML Source</button>
+                <button type="button" class="menu-item" id="syncHtml">Reset HTML from Markdown</button>
+              </div>
+            </details>
+
+            <button type="button" class="tool theme-tool" id="themeToggle" title="Cycle theme">System</button>
+          </nav>
+          <span class="studio-credit">Powered by Regen Designs LLC</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="pane editor-pane" aria-label="Markdown editor">
+          <div class="pane-head">
+            <span id="editorTitle">Markdown</span>
+            <div class="doc-metrics" id="editorMetrics">
+              <span id="wordCount">0 words</span>
+              <span id="lineCount">0 lines</span>
+            </div>
+          </div>
+          <textarea id="markdownInput" spellcheck="false" aria-label="Markdown content"></textarea>
+          <div id="htmlEditPreview" class="html-edit-preview" hidden>
+            <iframe id="sideHtmlFrame" class="html-frame" title="HTML edit preview" sandbox="allow-same-origin allow-scripts"></iframe>
+          </div>
+        </section>
+
+        <section class="pane preview-pane" aria-label="HTML preview">
+          <div class="pane-head">
+            <span id="previewTitle">Preview</span>
+            <div class="view-controls" role="group" aria-label="Preview mode">
+              <button type="button" class="seg active" data-view="preview">HTML</button>
+              <button type="button" class="seg" data-view="design">Design</button>
+              <button type="button" class="seg" data-view="source">Source</button>
+            </div>
+          </div>
+          <article id="preview" class="preview-content"></article>
+          <div id="htmlStudio" class="html-studio" hidden>
+            <div class="style-lab" aria-label="HTML style tools">
+              <label class="style-control">
+                <span>Target</span>
+                <select id="styleTarget">
+                  <option value="accent">Accent lines</option>
+                  <option value="pageBg">Page background</option>
+                  <option value="paperBg">Paper background</option>
+                  <option value="text">Text</option>
+                  <option value="heading">Heading text</option>
+                  <option value="rule">Borders</option>
+                  <option value="quoteLine">Quote line</option>
+                  <option value="quoteBg">Quote box</option>
+                  <option value="tableHead">Table header</option>
+                  <option value="tableStripe">Table stripe</option>
+                  <option value="codeBg">Inline code</option>
+                  <option value="codePanel">Code block</option>
+                </select>
+              </label>
+              <label class="style-control color-control">
+                <span>Color</span>
+                <input id="styleColor" type="color" value="#0d7a67" aria-label="Choose color">
+              </label>
+              <label class="style-control">
+                <span>Preset</span>
+                <select id="stylePreset">
+                  <option value="">Custom</option>
+                  <option value="clean">Clean</option>
+                  <option value="night">Night</option>
+                  <option value="ocean">Ocean</option>
+                  <option value="executive">Executive</option>
+                  <option value="warm">Warm</option>
+                </select>
+              </label>
+              <div class="theme-cards" aria-label="Theme presets">
+                <button type="button" class="theme-card" data-preset-card="clean">
+                  <span class="theme-swatch-row"><i style="--c:#0d7a67"></i><i style="--c:#ffffff"></i><i style="--c:#20312b"></i></span>
+                  <span>Clean</span>
+                </button>
+                <button type="button" class="theme-card" data-preset-card="night">
+                  <span class="theme-swatch-row"><i style="--c:#2fbf9d"></i><i style="--c:#151b17"></i><i style="--c:#d6a95d"></i></span>
+                  <span>Night</span>
+                </button>
+                <button type="button" class="theme-card" data-preset-card="ocean">
+                  <span class="theme-swatch-row"><i style="--c:#2563eb"></i><i style="--c:#eef7fb"></i><i style="--c:#0f3761"></i></span>
+                  <span>Ocean</span>
+                </button>
+                <button type="button" class="theme-card" data-preset-card="executive">
+                  <span class="theme-swatch-row"><i style="--c:#4f46e5"></i><i style="--c:#ffffff"></i><i style="--c:#1f2937"></i></span>
+                  <span>Executive</span>
+                </button>
+                <button type="button" class="theme-card" data-preset-card="warm">
+                  <span class="theme-swatch-row"><i style="--c:#c2410c"></i><i style="--c:#fff8f0"></i><i style="--c:#5f2d12"></i></span>
+                  <span>Warm</span>
+                </button>
+              </div>
+              <div class="swatches" aria-label="Quick colors">
+                <button type="button" class="swatch" data-swatch="#0d7a67" style="--swatch:#0d7a67" title="Teal"></button>
+                <button type="button" class="swatch" data-swatch="#2563eb" style="--swatch:#2563eb" title="Blue"></button>
+                <button type="button" class="swatch" data-swatch="#7c3aed" style="--swatch:#7c3aed" title="Violet"></button>
+                <button type="button" class="swatch" data-swatch="#b7791f" style="--swatch:#b7791f" title="Gold"></button>
+                <button type="button" class="swatch" data-swatch="#b23657" style="--swatch:#b23657" title="Rose"></button>
+                <button type="button" class="swatch" data-swatch="#1c2420" style="--swatch:#1c2420" title="Ink"></button>
+              </div>
+              <button type="button" class="style-action" id="formatHtmlQuick">Format</button>
+            </div>
+            <div class="code-editor">
+              <pre id="htmlHighlight" class="html-highlight" aria-hidden="true"></pre>
+              <textarea id="htmlSource" class="html-source" spellcheck="false" aria-label="Editable HTML source"></textarea>
+            </div>
+            <iframe id="htmlFrame" class="html-frame" title="HTML source preview" sandbox="allow-same-origin allow-scripts"></iframe>
+          </div>
+        </section>
+      </main>
+
+      <input id="fileInput" type="file" accept=".md,.markdown,.txt,.html,.htm,text/markdown,text/plain,text/html" hidden>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="showcase" class="showcase" hidden>
+        <div class="showcase-bar">
+          <div class="showcase-title">
+            <img src="./assets/brand/favicon-32.png" alt="" class="showcase-logo">
+            <span class="showcase-text">
+              <span id="showcaseName">MdMint Showcase</span>
+            </span>
+          </div>
+          <div class="showcase-actions">
+            <span class="showcase-credit">Powered by Regen Designs LLC</span>
+            <button type="button" class="showcase-action" id="showcasePrint">Print / PDF</button>
+            <button type="button" class="showcase-action" id="closeShowcase">Close</button>
+          </div>
+        </div>
+        <iframe id="showcaseFrame" class="showcase-frame" title="Showcase preview" sandbox="allow-same-origin allow-scripts"></iframe>
+      </div>
+      <aside id="healthPanel" class="drawer" hidden>
+        <div class="drawer-head">
+          <span>Document Health</span>
+          <button type="button" class="mini-action" id="closeHealth">Close</button>
+        </div>
+        <div id="healthBody" class="drawer-body"></div>
+      </aside>
+      <div id="themeGallery" class="modal-layer" hidden>
+        <div class="modal-panel theme-gallery-panel">
+          <div class="drawer-head">
+            <span>Theme Gallery</span>
+            <button type="button" class="mini-action" id="closeThemeGallery">Close</button>
+          </div>
+          <div class="theme-gallery-grid">
+            <button type="button" class="theme-preview-card" data-preset-card="clean"><strong>Clean</strong><span style="--a:#0d7a67;--b:#ffffff;--c:#20312b"></span></button>
+            <button type="button" class="theme-preview-card" data-preset-card="night"><strong>Night</strong><span style="--a:#2fbf9d;--b:#151b17;--c:#d6a95d"></span></button>
+            <button type="button" class="theme-preview-card" data-preset-card="ocean"><strong>Ocean</strong><span style="--a:#2563eb;--b:#eef7fb;--c:#0f3761"></span></button>
+            <button type="button" class="theme-preview-card" data-preset-card="executive"><strong>Executive</strong><span style="--a:#4f46e5;--b:#ffffff;--c:#1f2937"></span></button>
+            <button type="button" class="theme-preview-card" data-preset-card="warm"><strong>Warm</strong><span style="--a:#c2410c;--b:#fff8f0;--c:#5f2d12"></span></button>
+          </div>
+        </div>
+      </div>
+      <div id="tableTools" class="modal-layer" hidden>
+        <div class="modal-panel">
+          <div class="drawer-head">
+            <span>Smart Tables</span>
+            <button type="button" class="mini-action" id="closeTableTools">Close</button>
+          </div>
+          <p class="modal-help">Select pasted rows to convert them, or click anywhere inside a Markdown table. Sort and totals will use the table under the cursor, then fall back to the first table in the document.</p>
+          <div class="tool-grid">
+            <button type="button" class="big-action" id="convertTable"><strong>Convert Selection</strong><span>CSV, tabs, pipes, or spaced columns become a clean Markdown table.</span></button>
+            <button type="button" class="big-action" id="sortTable"><strong>Sort Rows</strong><span>Sorts by the first column and keeps the header in place.</span></button>
+            <button type="button" class="big-action" id="totalsTable"><strong>Add Totals</strong><span>Adds a totals row for numeric columns.</span></button>
+          </div>
+          <div id="tableStatus" class="modal-status">Tip: click the left editor, place the cursor inside a table, then choose an action.</div>
+        </div>
+      </div>
+      <div id="slidesMode" class="slides-mode" hidden>
+        <div class="slides-bar">
+          <div class="slides-title">
+            <img src="./assets/brand/favicon-32.png" alt="" class="showcase-logo">
+            <span>MdMint Slides</span>
+          </div>
+          <div class="slides-controls">
+            <button type="button" class="showcase-action" id="prevSlide">Previous</button>
+            <button type="button" class="showcase-action compact-action" id="zoomOutSlide" title="Zoom out">-</button>
+            <button type="button" class="showcase-action compact-action" id="fitSlide" title="Fit slide">Fit</button>
+            <button type="button" class="showcase-action compact-action" id="zoomInSlide" title="Zoom in">+</button>
+            <span id="slidesCount" class="slides-count">1 / 1</span>
+            <button type="button" class="showcase-action" id="nextSlide">Next</button>
+            <button type="button" class="showcase-action" id="closeSlides">Close</button>
+          </div>
+        </div>
+        <div id="slidesCanvas" class="slides-canvas"></div>
+      </div>
+      <div id="commandPalette" class="palette-layer" hidden>
+        <div class="palette-panel">
+          <input id="commandInput" class="palette-input" type="text" placeholder="Type a command..." autocomplete="off">
+          <div id="commandList" class="command-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+services:
+  mdmint:
+    build: .
+    container_name: mdmint
+    restart: unless-stopped
+    ports:
+      - "3060:80"
